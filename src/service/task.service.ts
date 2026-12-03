@@ -10,7 +10,6 @@ export const add = async (request: Request, response: Response) => {
             msg: "Record is saved successfully",
             data: dbSave
         });
-
         return dbSave;
     })
     // try {
