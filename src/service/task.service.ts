@@ -111,7 +111,9 @@ export const deleteTask = async (request: Request, response: Response) => {
             response.status(500).json({
             msg: "Something went wrong!!"
          })
-        }
+        };
+
+        return deletedTask;
     })
 
 //    try {

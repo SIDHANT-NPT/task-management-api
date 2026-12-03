@@ -6,10 +6,8 @@ export const handleRollbackCommit = async (callback: (session: any) => void) => 
      session.startTransaction();
 
     try {
-       const value = await callback(session);
-        console.log("called 1");
-        
-        // await session.commitTransaction();
+       const value = await callback(session);        
+       await session.commitTransaction();
     } catch (e) {
         if(session.abortTransaction()) {
            await session.abortTransaction(); 
