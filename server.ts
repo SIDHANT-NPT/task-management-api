@@ -6,7 +6,10 @@ import cors from "cors";
 import {dbConnection} from "./src/util/database";
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:4200'],
+  methods: ['POST'],
+}));
 app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 
@@ -17,7 +20,7 @@ app.use((request: Request, response: Response, next: NextFunction) => {
 
 app.use("/task", router);
 
-dbConnection().then(connect => {
+dbConnection().then(connect => {    
     http.createServer(app).listen(4000);
 }).catch(error => {
     console.log(error);

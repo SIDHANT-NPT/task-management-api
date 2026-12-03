@@ -8,15 +8,19 @@ const Schema = mongoose_1.default.Schema;
 const schemaDefine = new Schema({
     title: {
         type: String,
+        required: true
     },
     notes: {
         type: String,
+        required: true
     },
     priority: {
-        Type: String,
+        type: String,
+        required: true
     },
     due_date: {
         type: String,
+        required: true
     }
 });
 const Task = mongoose_1.default.model("Task", schemaDefine);
