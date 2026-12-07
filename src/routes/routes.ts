@@ -1,5 +1,5 @@
 import express from "express";
-import {add, getTaskList, findSingleTask, update, deleteTask, getDashboard} from "../controller/task.controller";
+import {add, getTaskList, findSingleTask, update, deleteTask, getDashboard} from "../modules/task/task.controller";
 
 
 const router = express.Router();

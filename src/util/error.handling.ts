@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 
-export const handleRollbackCommit = async (callback: (session: any) => void) => {
+export const executeWithTransaction = async (callback: (session: any) => void) => {
     let session: any= await mongoose.startSession();
      session.startTransaction();
 

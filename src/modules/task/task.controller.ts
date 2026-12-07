@@ -1,13 +1,13 @@
 import { NextFunction, RequestHandler } from "express";
-import Task from "../module/Task";
+import Task from "../../modules/task/Task.model";
 import {
     add as addTask,
     getTaskList as taskList, 
     findSingleTask as singleTask, 
     updateTask,
     deleteTask as DeleteTask,
-    getDashboardList
-} from "../service/task.service"
+    getDashboardList,
+} from "../../modules/task/task.service"
 
 
 export const add: RequestHandler = (request , response, next) => {

@@ -1,10 +1,10 @@
 import { Request, RequestHandler, Response } from "express";
-import Task from "../module/Task";
-import {handleRollbackCommit} from "../util/error.handling";
+import Task from "./Task.model";
+import {executeWithTransaction} from "../../util/error.handling";
 
 export const add = async (request: Request, response: Response) => {
     const task = new Task(request.body);
-    handleRollbackCommit(async (session) => {
+    executeWithTransaction(async (session) => {
         const dbSave = await task.save({session});
         response.status(202).json({
             msg: "Record is saved successfully",
@@ -53,7 +53,7 @@ export const findSingleTask = async (request: Request, response: Response) => {
 
 export const updateTask =  (request: Request, response: Response) => {
 
-    handleRollbackCommit(async (session) => {
+    executeWithTransaction(async (session) => {
       
      try {
          const updatedUserRes = await Task.findByIdAndUpdate(request.body._id, {
@@ -101,7 +101,7 @@ export const updateTask =  (request: Request, response: Response) => {
 }
 
 export const deleteTask = async (request: Request, response: Response) => {
-    handleRollbackCommit(async (session) => {
+    executeWithTransaction(async (session) => {
         const deletedTask = await Task.findByIdAndDelete(request.body._id, {session});
         if (deletedTask) {
             response.status(200).json({
@@ -115,23 +115,6 @@ export const deleteTask = async (request: Request, response: Response) => {
 
         return deletedTask;
     })
-
-//    try {
-//        const deletedTask = await Task.findByIdAndDelete(request.body._id);
-//        if (deletedTask) {
-//         response.status(200).json({
-//             msg: "Record is deleted susscessfully"
-//         })
-//        } else {
-//         response.status(500).json({
-//             msg: "Something went wrong!!"
-//         })
-//        }
-//    }catch(e) {
-//     response.status(500).json({
-//         msg: "Internal server error"
-//     })
-//    }
 } 
 
 
