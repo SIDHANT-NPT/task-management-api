@@ -1,7 +1,9 @@
-import { NextFunction, Request ,Response} from "express";
+import { NextFunction, Request ,RequestHandler,Response} from "express";
 import { login } from "./user.service";
 
 
-export const loginUser = login;
+export const loginUser: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
+    login(req, res);
+};
 
 

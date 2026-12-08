@@ -8,7 +8,7 @@ export const executeWithTransaction = async (callback: (session: any) => void) =
     try {
        const value = await callback(session);        
        await session.commitTransaction();
-    } catch (e) {
+    } catch (e) {      
         if(session.abortTransaction()) {
            await session.abortTransaction(); 
         }

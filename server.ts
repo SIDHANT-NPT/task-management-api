@@ -5,6 +5,7 @@ import authRoute from "./src/routes/auth"
 import cors from "cors";
 
 import {dbConnection} from "./src/util/database";
+import healthcareRouter from "./src/routes/helthcare";
 
 
 const app = express();
@@ -23,6 +24,7 @@ app.use((request: Request, response: Response, next: NextFunction) => {
 
 app.use(authRoute); 
 app.use("/task", router);
+app.use("/helthcare", healthcareRouter);
 
 dbConnection().then(connect => {    
     http.createServer(app).listen(5000);
