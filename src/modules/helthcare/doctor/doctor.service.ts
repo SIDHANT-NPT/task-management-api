@@ -15,7 +15,7 @@ export const addNewDoctor =  (request: Request, response: Response) => {
       return add;
     })
 };
-
+    
 
 export const getDoctorsList = async (req: Request, res: Response) => {
     const doctorList = await Doctor.find();

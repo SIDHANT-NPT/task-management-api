@@ -26,6 +26,13 @@ app.use(authRoute);
 app.use("/task", router);
 app.use("/helthcare", healthcareRouter);
 
+
+app.use((error: unknown, request: Request, response: Response) => {
+    response.status(500).json({
+        msg: "Something went wrong!!"
+    });
+});
+
 dbConnection().then(connect => {    
     http.createServer(app).listen(5000);
 }).catch(error => {
