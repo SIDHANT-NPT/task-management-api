@@ -5,7 +5,8 @@ interface IDoctor {
     specialty: string,
     experience: string,
     fee: string,
-    mobile_number: string
+    mobile_number: string,
+    email_id: string
 }
 
 const schemaDefine = new Schema<IDoctor>({
@@ -28,6 +29,10 @@ const schemaDefine = new Schema<IDoctor>({
   mobile_number: {
      type: String,
      required: true
+  },
+  email_id: {
+    type: String,
+    required: true
   }
 });
 
