@@ -71,7 +71,7 @@ export const getDashboardList = async (request: Request, response: Response) => 
     console.log(findAllRecords);
 
     if (findAllRecords) {
-        const request = [
+        const request: {count: number, name: string}[] = [
             {
                 count: findAllRecords.length,
                 name: "Total"

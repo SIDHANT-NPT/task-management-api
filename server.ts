@@ -26,8 +26,8 @@ app.use(authRoute);
 app.use("/task", router);
 app.use("/helthcare", healthcareRouter);
 
-
-app.use((error: unknown, request: Request, response: Response) => {
+// handle all error middleware
+app.use((error: unknown, request: Request, response: Response) => {    
     response.status(500).json({
         msg: "Something went wrong!!"
     });
